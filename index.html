@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kerr Orbit Lab · X-ray reflection</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#0e131b;--ink:#f3f4f7;--muted:#a2afbe;--edge:#28313c;--gold:#ffbc74;--blue:#76e0de}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:0 4% 26px}header,.row,.between,.options,footer,.modes{display:flex;align-items:center;gap:10px}header,.between,footer{justify-content:space-between}header{height:80px;border-bottom:1px solid var(--edge)}h1{font-size:22px;font-weight:620;letter-spacing:-.6px}h1 span{color:var(--gold);font-weight:400}h2{font-size:18px;letter-spacing:-.3px;font-weight:580;margin:0}button,input{font:inherit}button{border:1px solid var(--edge);border-radius:7px;background:#121923;color:#d6dfe7;padding:8px 13px;cursor:pointer;font-size:14px;white-space:nowrap}button:hover{border-color:#88929e}button:focus-visible,canvas:focus-visible{outline:2px solid white}button[aria-pressed=true]{background:#35271c;color:var(--gold);border-color:#885e36}button.link{background:none;border:0;color:var(--muted);padding:7px 4px}button.link:hover{color:#fff}.modes,.options{gap:5px}.tools{display:flex;gap:16px;justify-content:space-between;align-items:end;padding:23px 0;flex-wrap:wrap}.small,label,.meta,footer{font-size:14px;color:var(--muted)}label{display:block;margin-bottom:8px}.mono,output{font-family:ui-monospace,monospace;font-size:14px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.cyan,output{color:var(--blue)}
+.board{display:grid;grid-template-columns:1fr 1.07fr;gap:16px}section{background:var(--panel);border-radius:16px;border:1px solid var(--edge);min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.head{padding:19px 21px 0}.sky{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;flex:1;min-height:0;background:#030509;overflow:hidden}#disk{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.left{background:#030509}.left .head{background:#030509;z-index:1}.scale{height:5px;border-radius:10px;width:92px;background:linear-gradient(90deg,#291630,#93333a,#e6662f,#ffbc55,#fffce1)}.probe{padding:14px 18px;border-top:1px solid var(--edge);background:var(--panel);font-size:14px;text-align:center;min-height:51px;color:#ced7e2}.legend{padding:9px 20px 14px;display:flex;align-items:center;gap:8px;justify-content:center;color:#b3bdcb;font-size:13px}.chart{padding:0 13px;flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#plot{width:100%;display:block;cursor:crosshair;touch-action:none;height:clamp(235px,21vw,308px)}
+.band{padding:13px 20px 18px;border-top:1px solid var(--edge)}.ranges{display:flex;gap:18px}.ranges>div{flex:1;min-width:0}.ranges label{margin:10px 0 2px;display:flex;justify-content:space-between;gap:5px}input{width:100%;accent-color:var(--blue);margin:6px 0}.presets{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.presets button{padding:6px 10px}.presets button[aria-pressed=true]{color:var(--blue);border-color:#39787b;background:#102d32}footer{padding:20px 2px;flex-wrap:wrap}details{border-top:1px solid var(--edge);padding:16px 0;color:#c5cfdb}summary{cursor:pointer;font-weight:540;color:var(--ink)}details p{max-width:80ch}a{color:var(--blue)}.hint{font-size:14px;color:var(--muted);margin:5px 0 0}.isloading{opacity:.35}#pin{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #0008;pointer-events:none}#notice{position:absolute;top:48%;text-align:center;padding:0 12px;color:var(--gold)}
+@media(min-width:901px){#disk{max-height:490px;object-fit:contain}.sky{max-height:510px}.tools .options button{min-width:53px}}
+@media(max-width:1040px){.tools{gap:11px}.options button,.modes button{padding:8px 10px}}
+@media(max-width:900px){.board{grid-template-columns:1fr;gap:12px}main{max-width:650px}.tools{padding:14px 0}.model{width:100%;display:flex;align-items:center;justify-content:space-between}.model label{margin:0}header{height:62px}.head{padding:14px 15px 0}.band{padding:12px 15px}.left{position:relative}.sky{flex:none}#plot{height:218px}h2{font-size:17px}.probe{padding:10px;min-height:42px}.legend{padding:3px 0 8px}#disk{width:100%;max-width:430px}.options{justify-content:space-between}.group{width:100%;display:flex;justify-content:space-between;align-items:center}.group label{margin:0}.options button{min-width:46px}.meta{font-size:13px}}
+@media(max-width:520px){main{padding:0 12px 10px}.options button{min-width:0;padding:7px 9px;font-size:14px}.row{gap:6px}h1{font-size:19px}.group label,.model label{font-size:14px}.tools{gap:7px}.head .small{font-size:13px}#plot{height:195px}.chart{padding:0 6px}.presets button{padding:6px 8px}.sky{margin:0}.hint{font-size:13px}.left .head{padding-bottom:3px}footer{font-size:13px}#disk{width:min(100%,39vh)}}
+@media(max-width:370px){.group,.model{display:block}.options,.modes{margin-top:4px}.modes button{flex:1}}
+
+.viewtools,.switch,.stylechoice{display:flex;align-items:center}
+.viewtools{gap:28px}.stylechoice{background:#080d13;border:1px solid #303846;border-radius:10px;padding:3px;gap:2px}
+.stylechoice button{border:0;background:none;color:#abb7c7;display:flex;gap:7px;align-items:center;padding:7px 12px;font-weight:550}
+.stylechoice button:hover{color:white}.stylechoice button[aria-pressed=true]{color:#071018;background:var(--blue)}
+.stylechoice #artistic[aria-pressed=true]{background:var(--gold);color:#221408}
+.switch{background:none;color:#e8eef5;border:0;padding:6px 0;gap:9px}
+.switch i{position:relative;background:#435062;height:22px;width:40px;border-radius:20px;display:block}
+.switch i:after{content:"";position:absolute;background:#fff;width:16px;height:16px;top:3px;left:3px;border-radius:50%;transition:transform .16s}
+.switch[aria-checked=true] i{background:var(--blue)}
+.switch[aria-checked=true] i:after{transform:translateX(18px);background:#112021}
+.switch span{width:24px;text-align:left;color:#cad3e0}
+.switch[aria-checked=true] span{color:var(--blue)}
+.legend{flex-wrap:wrap;text-align:center}.legend.art .scale{background:linear-gradient(90deg,#371508,#ed863b,#ffda96,#fff)}
+#notice:not(:empty){padding:7px 12px;background:rgba(5,7,12,.9);border-radius:6px;max-width:94%;font-size:14px;pointer-events:none}
+#notice:empty{display:none}.probe{font-variant-numeric:tabular-nums}
+#transferNote{color:var(--muted);font-size:13px;margin:3px 0 0}
+header{flex-wrap:wrap;height:auto;min-height:78px}
+.chart,#plot{min-width:0}.left .head{flex-wrap:wrap}
+@media(max-width:940px){header{padding:10px 0 12px;gap:4px}header h1{margin:6px 0}.viewtools{order:3;width:100%;justify-content:space-between;gap:5px;margin-top:4px}.stylechoice button{padding:6px 9px}.switch{gap:6px}.tools{gap:9px}#disk{width:min(100%,35vh)}}
+@media(max-width:530px){.stylechoice svg{display:none}.legend{gap:5px;font-size:12px}.legend .scale{width:68px}.probe{font-size:13px;padding:9px 5px}.stylechoice button{padding:7px 8px}#transferNote{font-size:12px}.head{padding-top:11px}.switch i{width:36px}.switch[aria-checked=true] i:after{transform:translateX(14px)}}
+@media(max-width:362px){.switch span{display:none}.viewtools{flex-wrap:wrap}.stylechoice button{padding:6px}}
+
+.motionBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 18px;padding:9px 0 11px;border-top:1px solid #1b222a}
+.motionBar[hidden]{display:none}
+#motion[aria-checked=true] i{background:var(--gold)}
+#motion[aria-checked=true] span{color:var(--gold)}
+#motion{min-height:38px}
+#rates{display:flex;align-items:center;gap:3px;background:#0b1119;border:1px solid var(--edge);padding:2px;border-radius:9px}
+#rates button{min-width:45px;border-radius:6px;background:transparent;color:#aab7c6;padding:5px 7px;border:0;font-size:14px}
+#rates button[aria-pressed=true]{background:#38291d;color:#ffc684}
+#rates button:hover{color:white}#rates button:disabled{opacity:.58;cursor:default}
+#motionStatus:not(:empty){font-size:13px;color:#ddbd98;text-align:center;margin:0 10px 8px}
+@media(min-width:901px){#disk{max-height:434px}.sky{max-height:454px}}
+@media(max-width:520px){.motionBar{margin:0 10px;padding:5px 0;gap:3px}#rates button{min-width:38px;padding:7px}#motion span{display:block}#motion{gap:6px}#disk{width:min(100%,33vh)}}
+</style></head>
+<body><main><header><div class="row"><svg width="44" height="40" viewBox="0 0 48 40" fill="none" stroke="#ffbc74" stroke-width="1.8" aria-hidden="true"><circle cx="24" cy="20" r="11"/><ellipse cx="24" cy="20" rx="22" ry="5" transform="rotate(-21 24 20)"/><path d="M13 20Q19 5 31 13" stroke-width="2.8"/></svg><h1>Kerr Orbit <span>Lab</span></h1></div>
+<div class="viewtools">
+<div class="stylechoice" role="group" aria-label="Disk style">
+<button type="button" id="science" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10h4l2-7 4 12 2-7h4"/></svg>Science</button>
+<button type="button" id="artistic" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 2Q7 9 1 9Q7 9 7 16Q7 9 13 9Q7 9 7 2ZM14 1v6M11 4h6"/></svg>Artistic</button>
+</div>
+<button type="button" id="relativity" class="switch" role="switch" aria-checked="true" aria-label="Relativistic effects">Relativity<i aria-hidden="true"></i><span id="relstate">On</span></button>
+</div><div class="row"><button id="reset" class="link">Reset</button><button id="save">Export CSV</button></div></header>
+<div class="tools"><div class="model"><label>Emission model</label><div class="modes" id="models"></div></div><div class="group"><label>Spin a∗</label><div class="options" id="spins"></div></div><div class="group"><label>Inclination</label><div class="options" id="incs"></div></div></div>
+<div class="board"><section class="left"><div class="between head"><div><h2>Accretion disk</h2><p id="transferNote"></p></div><output id="bandtext"></output></div>
+<div class="sky" id="sky"><canvas id="disk" width="720" height="720" aria-label="Ray-traced band intensity on the observer’s image plane"></canvas><span id="pin" hidden></span><div id="notice" role="status">Loading transfer map…</div></div>
+<div class="legend" id="legend">Faint <span class="scale"></span> Bright · <span id="legendText">relative intensity</span></div>
+<div class="motionBar" id="motionBar">
+<button id="motion" class="switch" role="switch" aria-checked="false" aria-label="Gas motion">Motion<i aria-hidden="true"></i><span id="motionState">Off</span></button>
+<div id="rates" role="group" aria-label="Playback speed"><button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button></div>
+</div><div id="motionStatus" role="status"></div>
+<div class="probe" id="probe">Tap the disk to inspect a ray</div></section>
+<section><div class="between head"><h2 id="heading">Reflected spectrum</h2><span class="small gold" id="fraction"></span></div>
+<div class="chart"><canvas id="plot" aria-label="Energy flux per logarithmic energy interval, normalized to its peak. Select a range with the controls below."></canvas></div>
+<div class="band"><strong>Observed energy</strong><p class="hint">Drag across the spectrum or choose a band to map it on the disk.</p>
+<div class="ranges"><div><label for="low">Low <output id="lout"></output></label><input type="range" id="low" min="1" max="49.9" step=".1"></div><div><label for="high">High <output id="hout"></output></label><input type="range" id="high" min="1.1" max="50" step=".1"></div></div>
+<div class="presets" id="bands"></div></div></section></div>
+<footer><span id="physics"></span><span id="params"></span></footer>
+<details id="method"><summary>How the image and spectrum are calculated</summary>
+<p><b>Relativity on.</b> Both views use the same rays. Each 720 × 720 image covers 45 × 45 gravitational radii at infinity. The tracer integrates Kerr null geodesics backwards in Mino time to the first intersection with an opaque equatorial disk between the prograde ISCO and 20 r<sub>g</sub>. The angular velocity is Keplerian. The finite outer radius keeps the entire disk in view.</p>
+<p>Each ray stores radius and the energy ratio g = E<sub>obs</sub> / E<sub>em</sub>. The local emission cosine is μ = g √η / r, where η is the reduced Carter constant. For an observed band [L, H) the image weights each ray by r<sup>−3</sup> g<sup>4</sup> times the local emitted energy integrated from L/g to H/g. The lower bound is included and the upper bound excluded. The full spectrum sums the same weights in equal logarithmic energy bins. Its vertical scale is E F<sub>E</sub> divided by its peak. The percentage shows the fraction of energy flux in the selected band relative to the plotted range.</p>
+<p><b>Relativity off.</b> The disk is projected along straight lines with g = 1 and μ = cos i everywhere. No light bending, orbital beaming, gravitational shifts or higher-order images remain. The same inner edge, 20 r<sub>g</sub> outer radius and r<sup>−3</sup> emissivity are retained. Spin only sets the inner radius in the steady flat model, so varying spin leaves the normalized local spectrum unchanged. In Fe line mode all the flux falls in the bin containing 6.40 keV.</p>
+<p><b>XILLVER</b> uses reflection alone from xillver-a-Ec5.fits, with Γ = 2, log ξ = 3, solar iron abundance and a 300 keV cutoff. The calculation treats the angle-resolved table as a local intensity template, interpolating linearly in μ and clamping at 0.05 and 0.95. The reflected continuum contributes in every band. <b>Fe line</b> replaces the entire template with an isotropic monochromatic 6.40 keV line to isolate the relativistic shifts. In this mode, a dim outline shows the disk outside the selection.</p>
+<p><b>Science</b> maps band intensity to false color with nonlinear contrast, rescaled for each band. Compare the flux percentage for changes in strength. <b>Artistic</b> applies Kerr Orbit’s spiral filaments to the selected band in disk coordinates, with a gold palette and a soft glow. These visual effects do not enter the spectrum, band fraction, ray probe or CSV. The iron energy in the probe is a 6.40 keV reference even for the full reflection model.</p><p><b>Motion</b> moves the illustrative filaments around the disk at a rate proportional to 1/(r<sup>3/2</sup> + a∗). The playback time is scaled for viewing. The pattern gradually renews to limit shearing. With relativity on, each ray samples the orbit at its traced radius and azimuth. With relativity off, the same motion is viewed in flat projection. Motion leaves the steady spectrum and the selected band’s flux unchanged. It omits light travel delays and time-dependent radiative transfer. Turn Motion off to freeze the current frame.</p>
+<p>Neither mode includes a primary continuum, detector response or returning radiation. The Kerr transfer calculation uses one ray per pixel and quantizes g to 0.0004 and radius to 0.005 r<sub>g</sub>. Narrow features and higher-order images are sampling sensitive. It is independent of the RELXILL convolution and has not been validated for spectral fitting.</p>
+<p>Background reading · <a href="https://arxiv.org/abs/1312.3231">García et al. (2014)</a> · <a href="https://arxiv.org/abs/1910.12881">Gralla &amp; Lupsasca (2020)</a></p></details>
+</main><script src="lab.js?v=3"></script></body></html>
